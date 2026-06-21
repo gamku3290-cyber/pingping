@@ -1,0 +1,27 @@
+/* =============================================================
+   pages.css — 各页面通用容器 / 页头
+   ─────────────────────────────────────────────────────────────
+   修改页面标题样式：只改 .page-title
+   修改页面顶部栏：只改 .page-header
+   修改页面整体内边距：只改 .page-wrap
+   ============================================================= */
+
+/* ---------- 页面容器 ---------- */
+.page-wrap {
+  /* display 由 nav.js 动态设置为 flex */
+  flex-direction: column;
+  min-height: calc(100vh - 80px);
+  padding-bottom: 16vw; /* 预留底部导航高度，与 .app 一致 */
+}
+
+/* ---------- 页面顶部栏 ---------- */
+.page-header {
+  display: flex; align-items: center;
+  padding: 16px 4% 10px;
+  position: sticky; top: 0; z-index: 10;
+  background: var(--bg);
+}
+
+.page-title {
+  font-size: 18px; font-weight: 700; color: #fff;
+}

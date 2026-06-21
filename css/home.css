@@ -1,0 +1,218 @@
+/* =============================================================
+   home.css — 首页样式
+   ─────────────────────────────────────────────────────────────
+   [HEADER]   首页顶部标题栏（.home-header）
+   [DECO]     背景装饰（.bg-deco）
+   [CARD]     角色卡片（.card-block / .card-img-wrap）
+   [FOLLOW]   卡片内订阅区域（.follow-overlay）
+   [INTRO]    简介徽章 + 打字动画（.intro-block）
+   ============================================================= */
+
+
+/* ─────────────────────────────────────────────
+   [HEADER] 首页顶部标题栏
+   padding-top 使用 safe-area-inset-top，
+   确保灵动岛 / 刘海下方才开始渲染内容
+───────────────────────────────────────────── */
+.home-header {
+  position: relative; z-index: 5;
+  padding: max(16px, env(safe-area-inset-top)) 4% 0;
+}
+.home-title {
+  font-size: 22px; font-weight: 800; color: #fff;
+  letter-spacing: 0.5px;
+}
+
+
+/* ─────────────────────────────────────────────
+   [DECO] 背景装饰
+───────────────────────────────────────────── */
+.bg-deco { position: absolute; top: 0; left: 0; right: 0; pointer-events: none; z-index: 0; }
+.bg-deco .v1 { position: absolute; top: 0; right: 0; width: 33%; opacity: .4; }
+.bg-deco .v2 { position: absolute; top: 5%; right: 5%; width: 28%; opacity: .5; }
+.bg-deco .dot { position: absolute; top: 13.5%; left: 5%; width: 10%; }
+
+
+/* ─────────────────────────────────────────────
+   [CARD] 角色卡片
+   will-change 让浏览器提前开启 GPU 合成层，
+   保证 animSwipe 的 transform/opacity 动画流畅
+───────────────────────────────────────────── */
+.card-block {
+  position: relative; z-index: 5; width: 100%;
+  margin-top: 14px;
+  padding: 0 4%;
+  will-change: transform, opacity;
+}
+
+.card-img-wrap {
+  position: relative; width: 100%;
+  aspect-ratio: 750/900; overflow: hidden;
+  /* 上方两角直角，下方保留圆角 */
+  border-radius: 0 0 4% 4%;
+}
+.card-img-wrap > img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+}
+
+.card-mask1 {
+  position: absolute; bottom: 0; left: 0; right: 0; height: 50%;
+  background: linear-gradient(to top, var(--bg) 0%, transparent 100%);
+  pointer-events: none; z-index: 2;
+}
+.card-mask2 {
+  position: absolute; bottom: 0; left: 0; right: 0; height: 28%;
+  background: linear-gradient(to top, rgba(24,26,37,.95) 0%, transparent 100%);
+  pointer-events: none; z-index: 3;
+}
+
+.close-btn {
+  position: absolute; top: 4.4%; right: 4.4%;
+  width: 8.3%; aspect-ratio: 1; cursor: pointer; z-index: 10;
+  transition: transform .2s;
+}
+.close-btn:hover { transform: scale(1.1); }
+.close-btn img { width: 100%; height: 100%; }
+
+
+/* ─────────────────────────────────────────────
+   [FOLLOW] 卡片内订阅区域
+───────────────────────────────────────────── */
+.follow-overlay {
+  position: absolute; top: 78.76%; left: 3.59%; right: 19.41%;
+  z-index: 5; height: 17.92%;
+}
+.follow-avatar {
+  position: absolute; left: 0; top: 0; bottom: 0;
+  aspect-ratio: 1; height: 100%; border-radius: 50%; overflow: hidden;
+}
+.follow-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+.follow-name-row {
+  position: absolute; left: 31%; top: 27%;
+  display: flex; align-items: center; gap: 4px;
+}
+.follow-name {
+  font-size: clamp(11px,3.5vw,18px); font-weight: 700; color: #fff; white-space: nowrap;
+}
+
+.follow-vip {
+  position: relative; display: inline-flex; align-items: center;
+  flex-shrink: 0; height: clamp(18px,4.5vw,24px);
+}
+.follow-vip img {
+  height: clamp(18px,4.5vw,24px); width: auto;
+  position: relative; z-index: 2; flex-shrink: 0;
+}
+.follow-vip-pill {
+  display: inline-flex; align-items: center; justify-content: center;
+  background: linear-gradient(to right, #FEA2ED, #9848DC);
+  border-radius: 20px; border: 0.5px solid #FDAAF2;
+  height: clamp(12px,3vw,16px);
+  padding: 0 14px 0 12px; margin-left: -12px;
+  font-size: clamp(9px,2.4vw,13px); font-weight: 500; color: #fff;
+  white-space: nowrap; z-index: 1;
+}
+
+.follow-id {
+  position: absolute; left: 31%; top: 62%;
+  font-size: clamp(9px,2.3vw,12px); color: rgba(255,255,255,.45); letter-spacing: 0.3px;
+}
+
+.follow-stats {
+  position: absolute; right: 0; top: 0; bottom: 0;
+  display: flex; flex-direction: column; justify-content: center;
+  align-items: flex-start; gap: 4px;
+}
+.follow-stat { display: flex; align-items: baseline; gap: 6px; line-height: 1.3; }
+.follow-stat .lbl { font-size: clamp(9px,2.3vw,12px); color: rgba(255,255,255,.55); font-weight: 400; }
+.follow-stat .val { font-size: clamp(10px,2.5vw,13px); font-weight: 600; color: #fff; }
+
+.follow-btn {
+  position: absolute; left: 5.4%; top: 67%;
+  width: 16%; max-width: 58px; height: 20px;
+  background: var(--purple); border: none; border-radius: 30px;
+  color: #EEE; font-size: clamp(9px,2.4vw,12px); font-weight: 600;
+  cursor: pointer; transition: all .2s; z-index: 2;
+}
+.follow-btn.followed {
+  background: rgba(139,92,246,.3); border: 1px solid var(--purple);
+}
+
+
+/* ─────────────────────────────────────────────
+   [INTRO] 简介徽章 + 打字动画
+   will-change 与 card-block 同步，保证切换动画一致
+───────────────────────────────────────────── */
+.intro-block {
+  position: relative; z-index: 2; width: 100%;
+  margin-top: 10.67%; aspect-ratio: 750/413; overflow: visible;
+  will-change: transform, opacity;
+}
+
+.star-y {
+  position: absolute; left: 23.9%; top: 0%; width: 15.8%; z-index: 5;
+  transform: translateX(-70px);
+}
+.star-t {
+  position: absolute; left: 39.7%; top: -3%; width: 7%; z-index: 5;
+  filter: drop-shadow(0 0 2px rgba(79,255,229,0.5));
+  transform: translateX(-70px);
+}
+
+.intro-badge {
+  position: absolute; left: 5.8%; top: 47.5%; width: 89%; height: 45.3%;
+  background: linear-gradient(135deg,#FFFAF0 0%,#C28E28 25%,#FFEBC4 50%,#D3A64F 75%,#FFFAF0 100%);
+  border-radius: clamp(8px,2.7vw,20px); padding: 1.5px; z-index: 3;
+  transform: translateY(-30px);
+}
+.intro-badge::after {
+  content: ''; position: absolute; inset: 1.5px;
+  border-radius: calc(clamp(8px,2.7vw,20px) - 1.5px);
+  background: linear-gradient(135deg, #211D3A 0%, #331D51 100%); z-index: 0;
+}
+.intro-badge-inner {
+  position: absolute; inset: 1.5px;
+  border-radius: calc(clamp(8px,2.7vw,20px) - 1.5px);
+  padding: 6% 5% 6% 6%;
+  display: flex; flex-direction: column; justify-content: center; gap: 5px;
+  overflow: hidden; z-index: 1;
+}
+
+.badge-name {
+  font-size: clamp(11px,3vw,16px); font-weight: 700; color: #fff;
+  white-space: nowrap; overflow: hidden;
+  border-right: 2px solid rgba(255,255,255,0.7);
+}
+.badge-name.typed { border-right: none; }
+.badge-desc {
+  font-size: clamp(8px,2vw,11px); font-weight: 400;
+  color: rgba(255,255,255,0.7); line-height: 1.5; overflow: hidden;
+  border-right: 2px solid rgba(255,255,255,0.5);
+  /* 每行宽度约 25 个中文字符，参考文本：嗨~ 欢迎来到我的频道！今晚8点有精彩直播哦，记得来看 ✨ */
+  width: 25em;
+  max-width: 100%;
+  word-break: break-all;
+  white-space: normal;
+}
+.badge-desc.typed { border-right: none; }
+
+@keyframes blink {
+  0%,100% { border-color: rgba(255,255,255,0.7); }
+  50%      { border-color: transparent; }
+}
+.badge-name:not(.typed),
+.badge-desc:not(.typed) { animation: blink .6s step-end infinite; }
+
+.intro-overlap {
+  position: absolute; left: 60.56%; top: 7.75%; right: 5.18%; bottom: 7.26%;
+  z-index: 6; pointer-events: none; overflow: hidden;
+  border-radius: clamp(8px,2vw,16px);
+  transform: translateY(-30px);
+  -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,1) 52%);
+  mask-image: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,1) 52%);
+}
+.intro-overlap img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: top center; display: block;
+}

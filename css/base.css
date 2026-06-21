@@ -1,0 +1,148 @@
+/* =============================================================
+   base.css — 全局变量 / Reset / Toast / 通用弹层遮罩 / 空状态
+   ─────────────────────────────────────────────────────────────
+   修改主题色：只改 :root 里的变量
+   修改 Toast：只改 .toast 区块
+   修改弹层遮罩：只改 .modal-overlay 区块
+   ============================================================= */
+
+
+/* ─────────────────────────────────────────────
+   设计令牌（颜色 / 圆角 / 字体）
+   所有页面共用，修改颜色只需改这里
+───────────────────────────────────────────── */
+:root {
+  --bg         : #181A25;   /* 页面底色 */
+  --card-dark  : #22242F;   /* 卡片背景 */
+  --purple     : #8B5CF6;   /* 主题紫 */
+  --teal       : #4DE2E8;   /* 点缀青 */
+  --text-muted : rgba(255,255,255,0.4);
+  --border     : rgba(255,255,255,0.06);
+}
+
+
+/* ─────────────────────────────────────────────
+   Reset
+───────────────────────────────────────────── */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 100%; min-height: 100%;
+  background: #181A25;
+  display: flex; justify-content: center;
+  font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  overflow-x: hidden;
+}
+
+
+/* ─────────────────────────────────────────────
+   应用容器
+───────────────────────────────────────────── */
+.app {
+  width: 100%; max-width: 500px;
+  background: var(--bg);
+  position: relative;
+  padding-bottom: 16vw; /* 预留底部导航高度 */
+}
+@media (min-width: 500px) {
+  .app { border-radius: 24px; box-shadow: 0 0 40px rgba(0,0,0,.5); }
+}
+
+
+/* ─────────────────────────────────────────────
+   Toast 顶部提示条
+   修改样式只改这里
+───────────────────────────────────────────── */
+.toast {
+  position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+  background: rgba(0,0,0,.85); color: #fff;
+  padding: 10px 24px; border-radius: 20px;
+  font-size: 14px; z-index: 999;
+  animation: tIn .3s ease, tOut .3s ease 1.7s forwards;
+  pointer-events: none; white-space: nowrap;
+}
+@keyframes tIn  {
+  from { opacity:0; transform:translateX(-50%) translateY(-10px); }
+  to   { opacity:1; transform:translateX(-50%) translateY(0); }
+}
+@keyframes tOut {
+  from { opacity:1; }
+  to   { opacity:0; }
+}
+
+
+/* ─────────────────────────────────────────────
+   通用弹层遮罩（前台 modal-overlay）
+   修改遮罩颜色：改 background
+   修改动画速度：改 transition
+───────────────────────────────────────────── */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.75);
+  z-index: 200;
+  display: flex; align-items: flex-end; justify-content: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity .25s;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+
+/* 弹层右上角关闭按钮（✕ / ← 通用） */
+.modal-close {
+  background: rgba(255,255,255,.1); border: none;
+  color: #fff; font-size: 16px;
+  width: 30px; height: 30px; border-radius: 50%;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; transition: background .2s;
+}
+.modal-close:hover { background: rgba(255,255,255,.2); }
+
+
+/* ─────────────────────────────────────────────
+   空状态占位
+───────────────────────────────────────────── */
+.empty-tip {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 6px; padding: 60px 0;
+  color: rgba(255,255,255,.35); font-size: 13px;
+}
+.empty-icon { font-size: 36px; margin-bottom: 6px; }
+.empty-sub  { font-size: 11px; color: rgba(255,255,255,.2); }
+
+
+/* ─────────────────────────────────────────────
+   语言选择弹层（.lang-modal）
+───────────────────────────────────────────── */
+.lang-modal {
+  width: 90%; max-width: 320px;
+  background: var(--card-dark);
+  border-radius: 20px; padding: 20px;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+#langModal { align-items: center; }
+
+.lang-modal-title {
+  font-size: 15px; font-weight: 700; color: #fff;
+  text-align: center; margin-bottom: 16px;
+}
+
+.lang-option {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 13px 16px; border-radius: 12px;
+  cursor: pointer; transition: background .15s;
+  font-size: 15px; color: #fff;
+}
+.lang-option:hover { background: rgba(255,255,255,0.06); }
+.lang-option.active { background: rgba(139,92,246,0.15); color: var(--purple); }
+.lang-option .check { font-size: 18px; }
+
+/* 首页右上角语言按钮 */
+.lang-btn {
+  position: absolute; top: 0; right: 4%;
+  height: 100%; display: flex; align-items: center;
+  background: none; border: none; cursor: pointer;
+  font-size: 20px; color: rgba(255,255,255,0.7);
+  padding: 0; z-index: 10;
+  transition: color .2s;
+}
+.lang-btn:hover { color: #fff; }

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>角色展示</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="css/nav.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/anime.css">
+<link rel="stylesheet" href="css/gif.css">
+<link rel="stylesheet" href="css/plaza.css">
+<link rel="stylesheet" href="css/mine.css">
+<!-- HLS.js：支持 m3u8 视频播放 -->
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.7/dist/hls.min.js"></script>
+</head>
+<body>
+<div class="app">
+
+  <!-- 首页 -->
+  <div id="page-home">
+    <div class="bg-deco">
+      <img class="v1" src="images/bg_vector1.svg" alt="">
+      <img class="v2" src="images/bg_vector2.svg" alt="">
+      <svg class="dot" viewBox="0 0 75 75"><circle cx="37.5" cy="37.5" r="37.5" fill="rgba(140,84,255,0.15)"/></svg>
+    </div>
+
+    <!-- 首页顶部标题 + 右上角语言切换 -->
+    <div class="home-header">
+      <span class="home-title" data-i18n="home_title">角色推送</span>
+      <button class="lang-btn" onclick="openLangModal()" title="Language">🌐</button>
+    </div>
+
+    <div class="card-block">
+      <div class="card-img-wrap">
+        <img id="cardBg" src="images/card_bg.svg" alt="">
+        <div class="card-mask1"></div>
+        <div class="card-mask2"></div>
+        <div class="close-btn" onclick="nextChar()"><img src="images/close_btn.svg" alt=""></div>
+        <div class="follow-overlay">
+          <div class="follow-avatar"><img id="followAvatar" src="images/avatar_150.png" alt=""></div>
+          <div class="follow-name-row">
+            <span class="follow-name" id="followName">昵称嘛</span>
+            <span class="follow-vip">
+              <img src="images/vip_img.svg" alt="">
+              <span class="follow-vip-pill"><span id="followVip">V1</span></span>
+            </span>
+          </div>
+          <div class="follow-id" id="followId">ID：6565656</div>
+          <div class="follow-stats">
+            <div class="follow-stat"><span class="lbl" data-i18n="fans">粉丝</span><span class="val" id="statFans">123</span></div>
+            <div class="follow-stat"><span class="lbl" data-i18n="follow">关注</span><span class="val" id="statFollow">123</span></div>
+          </div>
+          <button class="follow-btn" id="followBtn" onclick="toggleFollow()">订阅</button>
+        </div>
+      </div>
+    </div>
+    <div class="intro-block">
+      <img class="star-y" src="images/star_yellow.svg" alt="">
+      <img class="star-t" src="images/star_teal.svg" alt="">
+      <div class="intro-badge">
+        <div class="intro-badge-inner">
+          <div class="badge-name" id="badgeName"></div>
+          <div class="badge-desc" id="badgeDesc"></div>
+        </div>
+      </div>
+      <div class="intro-overlap"><img src="images/card_side.png" alt=""></div>
+    </div>
+  </div>
+
+  <!-- 订阅 -->
+  <div id="page-anime" class="page-wrap" style="display:none;">
+    <div class="page-header"><span class="page-title" data-i18n="page_subscribed">已订阅</span></div>
+    <div class="anime-list" id="animeList"></div>
+  </div>
+
+  <!-- GIF -->
+  <div id="page-gif" class="page-wrap" style="display:none;">
+    <div class="page-header"><span class="page-title" data-i18n="page_gif">GIF</span></div>
+    <div class="gif-grid" id="gifGrid"></div>
+  </div>
+
+  <!-- 聊天室 -->
+  <div id="page-plaza" class="page-wrap" style="display:none;">
+    <div class="page-header" style="display:flex;align-items:center;justify-content:space-between;padding-right:4%;">
+      <span class="page-title" data-i18n="page_plaza">聊天室</span>
+      <button class="btn-create-room" data-i18n="create_room" onclick="openCreateRoom()">＋ 创建房间</button>
+    </div>
+    <div class="room-list" id="roomList"></div>
+  </div>
+
+  <!-- 我的 -->
+  <div id="page-mine" class="page-wrap" style="display:none;">
+    <div id="mineWrap"></div>
+  </div>
+
+  <!-- ===== 弹层区域 ===== -->
+
+  <!-- 视频列表弹层 -->
+  <div class="modal-overlay" id="videoModal">
+    <div class="video-modal">
+      <div class="video-modal-header">
+        <span id="videoModalTitle">视频作品</span>
+        <button class="modal-close" onclick="closeVideoModal()">✕</button>
+      </div>
+      <div class="video-list" id="videoList"></div>
+    </div>
+  </div>
+
+  <!-- 视频播放弹层 -->
+  <div class="modal-overlay" id="playerModal">
+    <div class="player-modal">
+      <div class="player-header">
+        <span id="playerTitle">播放中</span>
+        <button class="modal-close" onclick="closePlayer()">✕</button>
+      </div>
+      <div class="player-body">
+        <video id="videoPlayer" controls playsinline></video>
+        <div class="player-desc" id="playerDesc"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GIF 放大 -->
+  <div class="modal-overlay" id="gifModal" onclick="closeGifModal()">
+    <img id="gifModalImg" src="" alt="" style="max-width:90%;max-height:85vh;border-radius:12px;">
+  </div>
+
+  <!-- 创建房间 -->
+  <div class="modal-overlay" id="createRoomModal">
+    <div class="room-modal">
+      <div class="video-modal-header">
+        <span data-i18n="create_title">创建聊天室</span>
+        <button class="modal-close" onclick="closeCreateRoom()">✕</button>
+      </div>
+      <div class="form-group-m">
+        <label data-i18n="room_name_lbl">房间名称 *</label>
+        <input type="text" id="roomName" data-i18n="room_name_ph" data-i18n-attr="placeholder" placeholder="给房间起个名字">
+      </div>
+      <div class="form-group-m">
+        <label data-i18n="room_type_lbl">房间类型</label>
+        <div class="room-type-btns">
+          <button class="room-type-btn active" id="btnPublic" onclick="setRoomType('public')" data-i18n="room_public">🌐 公开</button>
+          <button class="room-type-btn" id="btnPrivate" onclick="setRoomType('private')" data-i18n="room_private">🔒 私密</button>
+        </div>
+      </div>
+      <div class="form-group-m" id="pwdGroup" style="display:none;">
+        <label data-i18n="room_pwd_lbl">房间密码 *</label>
+        <input type="password" id="roomPwd" data-i18n="room_pwd_ph" data-i18n-attr="placeholder" placeholder="设置进入密码">
+      </div>
+      <button class="btn-submit-room" data-i18n="btn_create" onclick="submitCreateRoom()">创建房间</button>
+    </div>
+  </div>
+
+  <!-- 输入密码 -->
+  <div class="modal-overlay" id="enterPwdModal">
+    <div class="room-modal">
+      <div class="video-modal-header">
+        <span data-i18n="enter_pwd_title">🔒 私密房间</span>
+        <button class="modal-close" onclick="closeEnterPwd()">✕</button>
+      </div>
+      <div class="form-group-m">
+        <label data-i18n="enter_pwd_lbl">请输入房间密码</label>
+        <input type="password" id="inputPwd" data-i18n="enter_pwd_ph" data-i18n-attr="placeholder" placeholder="输入密码">
+      </div>
+      <button class="btn-submit-room" data-i18n="btn_enter" onclick="submitEnterPwd()">进入房间</button>
+    </div>
+  </div>
+
+  <!-- 聊天室弹层 -->
+  <div class="modal-overlay" id="chatModal">
+    <div class="chat-modal">
+      <div class="chat-header">
+        <button class="modal-close" onclick="restoreChat()" style="margin-right:8px;">←</button>
+        <span id="chatRoomName">聊天室</span>
+        <span class="chat-online" id="chatOnline">1人在线</span>
+        <div class="chat-header-actions">
+          <button class="chat-action-btn" onclick="minimizeChat()" title="最小化">﹣</button>
+          <button class="chat-action-btn danger" onclick="leaveChat()" title="退出房间">✕</button>
+        </div>
+      </div>
+      <div class="chat-messages" id="chatMessages"></div>
+      <div class="chat-input-row">
+        <input type="text" class="chat-input" id="chatInput"
+               data-i18n="chat_ph" data-i18n-attr="placeholder"
+               placeholder="说点什么..." maxlength="100"
+               onkeydown="if(event.key==='Enter')sendMsg()">
+        <button class="chat-send" data-i18n="btn_send" onclick="sendMsg()">发送</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 语言选择弹层 -->
+  <div class="modal-overlay" id="langModal">
+    <div class="lang-modal">
+      <div class="lang-modal-title" data-i18n="lang_title">语言 / Language</div>
+      <div class="lang-option" id="langOptZh" onclick="switchLang('zh')">
+        <span>🇨🇳 中文</span>
+        <span class="check" id="checkZh"></span>
+      </div>
+      <div class="lang-option" id="langOptEn" onclick="switchLang('en')">
+        <span>🇬🇧 English</span>
+        <span class="check" id="checkEn"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部导航 -->
+  <div class="bottom-nav">
+    <div class="nav-item active" onclick="switchTab(0,this)">
+      <div class="nav-icon">
+        <img class="unsel" src="images/icons/0_194.svg" alt="">
+        <img class="sel"   src="images/icons/0_234.svg" alt="">
+      </div>
+      <span class="nav-label" data-i18n="nav_home">首页</span>
+    </div>
+    <div class="nav-item" onclick="switchTab(1,this)">
+      <div class="nav-icon">
+        <img class="unsel" src="images/icons/0_202.svg" alt="">
+        <img class="sel"   src="images/icons/0_241.svg" alt="">
+      </div>
+      <span class="nav-label" data-i18n="nav_subscribed">订阅</span>
+    </div>
+    <div class="nav-item" onclick="switchTab(2,this)">
+      <div class="nav-icon">
+        <img class="unsel" src="images/icons/0_210.svg" alt="">
+        <img class="sel"   src="images/icons/0_248.svg" alt="">
+      </div>
+      <span class="nav-label" data-i18n="nav_gif">GIF</span>
+    </div>
+    <div class="nav-item" onclick="switchTab(3,this)">
+      <div class="nav-icon">
+        <img class="unsel" src="images/icons/0_218.svg" alt="">
+        <img class="sel"   src="images/icons/0_255.svg" alt="">
+      </div>
+      <span class="nav-label" data-i18n="nav_plaza">聊天室</span>
+    </div>
+    <div class="nav-item" onclick="switchTab(4,this)">
+      <div class="nav-icon">
+        <img class="unsel" src="images/icons/0_225.svg" alt="">
+        <img class="sel"   src="images/icons/0_262.svg" alt="">
+      </div>
+      <span class="nav-label" data-i18n="nav_mine">我的</span>
+    </div>
+  </div>
+
+  <!-- 聊天室最小化气泡 -->
+  <div class="chat-mini" id="chatMini" style="display:none;" onclick="restoreChat()">
+    <div class="chat-mini-icon" id="chatMiniIcon">💬</div>
+    <div class="chat-mini-name" id="chatMiniName"></div>
+    <div class="chat-mini-dot"></div>
+  </div>
+
+</div><!-- end .app -->
+
+<script src="js/data.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/home.js"></script>
+<script src="js/anime.js"></script>
+<script src="js/gif.js"></script>
+<script src="js/plaza.js"></script>
+<script src="js/mine.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+/* ========== 底部导航 ========== */
+.bottom-nav {
+  position:fixed;bottom:0;left:0;right:0;z-index:20;margin:0 auto;
+  width:100%;max-width:500px;height:16vw;max-height:80px;
+  background:var(--card-dark);
+  display:flex;justify-content:space-around;align-items:flex-start;padding-top:2%;
+}
+.nav-item {
+  display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;width:18%;
+}
+.nav-icon { width:48%;aspect-ratio:1;position:relative; }
+.nav-icon img {
+  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .25s;
+}
+.nav-icon .unsel { opacity:1; }
+.nav-icon .sel { opacity:0; }
+.nav-item.active .nav-icon .unsel { opacity:0; }
+.nav-item.active .nav-icon .sel { opacity:1; }
+.nav-label { font-size:clamp(9px,2.3vw,12px);color:#B1B1B1;transition:color .25s; }
+.nav-item.active .nav-label { color:var(--purple);font-weight:600; }
+
+@media (min-width:500px) {
+  .bottom-nav { left:50%;transform:translateX(-50%);border-radius:0 0 24px 24px; }
+}

@@ -1,0 +1,160 @@
+/* =============================================================
+   anime.css — 二次元页 / 视频库弹层 / 播放器弹层
+   ─────────────────────────────────────────────────────────────
+   [GRID]      #animeList 卡片网格
+   [CARD]      翻牌卡片（正面 / 背面）
+   [VIDEO-MODAL]  视频列表弹层（.video-modal）
+   [PLAYER]    播放器弹层（.player-modal）
+   ============================================================= */
+
+
+/* ─────────────────────────────────────────────
+   [GRID] 已关注角色网格
+───────────────────────────────────────────── */
+#animeList {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 4px 4% 4%;
+}
+
+
+/* ─────────────────────────────────────────────
+   [CARD] 3D 翻牌卡片
+───────────────────────────────────────────── */
+.anime-card { perspective: 800px; height: 220px; }
+
+.anime-card-inner {
+  position: relative; width: 100%; height: 100%;
+  transform-style: preserve-3d;
+  transition: transform .5s cubic-bezier(.4,0,.2,1);
+}
+.anime-card.flipped .anime-card-inner { transform: rotateY(180deg); }
+
+.anime-card-front,
+.anime-card-back {
+  position: absolute; inset: 0; border-radius: 16px; overflow: hidden;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+}
+.anime-card-front { cursor: pointer; }
+
+/* 卡片正面 */
+.ac-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ac-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,.85) 0%, rgba(0,0,0,.2) 60%, transparent 100%);
+  display: flex; flex-direction: column; justify-content: flex-end; padding: 12px;
+}
+.ac-name  { font-size: 14px; font-weight: 700; color: #fff; }
+.ac-vip-tag {
+  display: inline-block; margin: 4px 0;
+  background: linear-gradient(to right, #FEA2ED, #9848DC);
+  border-radius: 10px; padding: 1px 8px;
+  font-size: 10px; font-weight: 600; color: #fff; width: fit-content;
+}
+.ac-desc {
+  font-size: 10px; color: rgba(255,255,255,.6); line-height: 1.4;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden; margin-top: 2px;
+}
+.ac-hint { font-size: 10px; color: var(--teal); margin-top: 6px; font-weight: 500; }
+
+/* 卡片背面 */
+.anime-card-back {
+  background: linear-gradient(135deg, #211D3A, #331D51);
+  transform: rotateY(180deg);
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 10px;
+  border: 1px solid rgba(253,170,242,0.3);
+}
+.ac-back-icon  { font-size: 36px; }
+.ac-back-title { font-size: 12px; color: rgba(255,255,255,.7); text-align: center; padding: 0 12px; }
+.ac-video-btn {
+  background: var(--purple); color: #fff; border: none;
+  border-radius: 16px; padding: 8px 20px;
+  font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.ac-video-btn:active { transform: scale(0.95); }
+.ac-back-flip { font-size: 11px; color: var(--text-muted); cursor: pointer; }
+
+
+/* ─────────────────────────────────────────────
+   [VIDEO-MODAL] 视频列表弹层
+───────────────────────────────────────────── */
+.video-modal {
+  width: 100%; max-width: 500px;
+  background: var(--card-dark);
+  border-radius: 20px 20px 0 0;
+  max-height: 80vh;
+  display: flex; flex-direction: column;
+}
+
+/* 弹层顶部标题栏（复用于视频/房间弹层） */
+.video-modal-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 16px 12px;
+  border-bottom: 1px solid var(--border);
+  font-size: 15px; font-weight: 700; color: #fff;
+  flex-shrink: 0;
+}
+
+.video-list {
+  flex: 1; overflow-y: auto;
+  padding: 4px 16px 20px;
+}
+
+/* 单条视频行 */
+.video-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 0; border-bottom: 1px solid var(--border);
+  cursor: pointer; transition: opacity .15s;
+}
+.video-item:last-child { border-bottom: none; }
+.video-item:active { opacity: .7; }
+
+.video-thumb-box {
+  width: 72px; height: 48px; border-radius: 8px;
+  background: var(--card-dark); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; overflow: hidden; font-size: 22px;
+}
+.video-thumb-box img { width: 100%; height: 100%; object-fit: cover; }
+
+.video-info   { flex: 1; min-width: 0; }
+.video-title  { font-size: 13px; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.video-meta   { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+.video-play-btn { color: var(--purple); font-size: 16px; flex-shrink: 0; }
+
+
+/* ─────────────────────────────────────────────
+   [PLAYER] 视频播放器弹层
+───────────────────────────────────────────── */
+#playerModal { align-items: center; }
+
+.player-modal {
+  width: 92%; max-width: 480px;
+  background: var(--card-dark);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.player-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px; font-weight: 600; color: #fff;
+}
+
+.player-body { padding: 12px 16px 16px; }
+
+#videoPlayer {
+  width: 100%; display: block;
+  background: #000; border-radius: 8px;
+  aspect-ratio: 16/9;
+}
+
+.player-desc {
+  margin-top: 10px;
+  font-size: 12px; color: var(--text-muted);
+  text-align: center;
+}

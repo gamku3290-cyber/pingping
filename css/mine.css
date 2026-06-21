@@ -1,0 +1,131 @@
+/* =============================================================
+   mine.css — 我的页：个人信息 / 统计 / 设置
+   ─────────────────────────────────────────────────────────────
+   [AVATAR]   头像区
+   [STATS]    统计数字行（已关注 / 获赞 / 收藏）
+   [CARD]     资料卡片 / 设置列表行
+   [BUTTONS]  保存按钮 / 退出按钮
+   ============================================================= */
+
+
+/* ─────────────────────────────────────────────
+   [AVATAR] 头像区
+───────────────────────────────────────────── */
+.mine-content { padding: 0 4% 4%; }
+
+.mine-avatar-section {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 8% 0 6%; gap: 10px;
+}
+
+.mine-avatar-wrap {
+  position: relative; width: 80px; height: 80px; cursor: pointer;
+  /* 无图片时显示紫色背景 */
+  background: linear-gradient(135deg, var(--purple), #4DE2E8);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+.mine-avatar-wrap img {
+  width: 100%; height: 100%;
+  border-radius: 50%; object-fit: cover;
+  border: 2px solid var(--purple);
+}
+
+.mine-avatar-edit {
+  position: absolute; bottom: 0; right: 0;
+  width: 24px; height: 24px; border-radius: 50%;
+  background: var(--purple); border: 2px solid var(--bg);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; color: #fff;
+}
+
+.mine-username { font-size: 18px; font-weight: 700; color: #fff; }
+.mine-uid      { font-size: 12px; color: rgba(255,255,255,0.4); }
+
+
+/* ─────────────────────────────────────────────
+   [STATS] 统计数字行
+───────────────────────────────────────────── */
+.mine-stats-row {
+  display: flex; justify-content: space-around; align-items: center;
+  background: var(--card-dark);
+  border-radius: 16px; padding: 16px 0;
+  margin-bottom: 14px;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+.mine-stat {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  flex: 1;
+}
+/* 相邻列之间加竖分隔线 */
+.mine-stat + .mine-stat {
+  border-left: 1px solid rgba(255,255,255,0.07);
+}
+
+.mine-stat-val { font-size: 20px; font-weight: 700; color: #fff; }
+.mine-stat-lbl { font-size: 11px; color: rgba(255,255,255,0.4); }
+
+
+/* ─────────────────────────────────────────────
+   [CARD] 资料卡片 / 设置行
+───────────────────────────────────────────── */
+.mine-card {
+  background: var(--card-dark); border-radius: 16px;
+  padding: 0 16px; margin-bottom: 14px;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+.mine-card-title {
+  font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.4);
+  letter-spacing: 1px; text-transform: uppercase;
+  padding: 14px 0 8px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.mine-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  cursor: pointer;
+}
+.mine-row:last-child { border-bottom: none; }
+
+.mine-row-label {
+  font-size: 14px; color: rgba(255,255,255,0.7);
+  display: flex; align-items: center; gap: 8px;
+}
+.mine-row-label .icon { font-size: 16px; }
+
+.mine-row-value {
+  font-size: 13px; color: rgba(255,255,255,0.35);
+  display: flex; align-items: center; gap: 4px;
+}
+.mine-row-value input {
+  background: transparent; border: none; outline: none;
+  color: #fff; font-size: 13px; text-align: right;
+  width: 120px; font-family: inherit;
+}
+.mine-row-value input::placeholder { color: rgba(255,255,255,0.25); }
+
+.mine-arrow { font-size: 12px; color: rgba(255,255,255,0.2); }
+
+
+/* ─────────────────────────────────────────────
+   [BUTTONS] 保存 / 退出按钮
+───────────────────────────────────────────── */
+.mine-save-btn {
+  width: 100%; padding: 14px;
+  background: var(--purple); color: #fff; border: none;
+  border-radius: 14px; font-size: 15px; font-weight: 600;
+  cursor: pointer; margin-bottom: 12px; transition: opacity .2s;
+}
+.mine-save-btn:active { opacity: .85; }
+
+.mine-logout-btn {
+  width: 100%; padding: 14px;
+  background: rgba(255,71,107,0.1); color: #FF476B;
+  border: 1px solid rgba(255,71,107,0.2);
+  border-radius: 14px; font-size: 15px; font-weight: 600;
+  cursor: pointer; transition: opacity .2s;
+}
+.mine-logout-btn:active { opacity: .85; }

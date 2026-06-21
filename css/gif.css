@@ -1,0 +1,12 @@
+/* ==========================================
+   gif.css — GIF 展示页
+   ========================================== */
+.gif-grid { padding:0 4% 4%;columns:2;column-gap:8px; }
+.gif-item {
+  break-inside:avoid;margin-bottom:8px;
+  border-radius:12px;overflow:hidden;cursor:pointer;
+  background:var(--card-dark);transition:transform 0.2s;display:block;
+}
+.gif-item:active { transform:scale(0.97); }
+.gif-item img { width:100%;display:block;border-radius:12px; }
+#gifModal { align-items:center; }

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>运营管理后台</title>
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<!-- ===== 侧边栏 ===== -->
+<div class="sidebar">
+  <div class="sidebar-logo">
+    ⚙️ 运营后台
+  </div>
+  <nav class="nav-group">
+    <div class="nav-label">数据概览</div>
+    <a class="nav-link active" data-tab="dashboard" onclick="switchAdminTab('dashboard',this)">
+      <span class="icon">📊</span> 运营数据
+    </a>
+    <div class="nav-label">内容管理</div>
+    <a class="nav-link" data-tab="chars" onclick="switchAdminTab('chars',this)">
+      <span class="icon">👤</span> 角色管理
+    </a>
+    <a class="nav-link" data-tab="videos" onclick="switchAdminTab('videos',this)">
+      <span class="icon">🎬</span> 视频管理
+    </a>
+    <a class="nav-link" data-tab="gif" onclick="switchAdminTab('gif',this)">
+      <span class="icon">🖼</span> GIF 管理
+    </a>
+    <div class="nav-label">社区管理</div>
+    <a class="nav-link" data-tab="chat" onclick="switchAdminTab('chat',this)">
+      <span class="icon">💬</span> 聊天记录
+    </a>
+    <div class="nav-label">用户管理</div>
+    <a class="nav-link" data-tab="users" onclick="switchAdminTab('users',this)">
+      <span class="icon">👥</span> 用户信息
+    </a>
+  </nav>
+  <div class="sidebar-footer">
+    <a href="index.html">← 查看前端页面</a>
+  </div>
+</div>
+
+<!-- ===== 主内容区 ===== -->
+<div class="main">
+
+  <!-- 顶栏 -->
+  <div class="topbar">
+    <div class="topbar-title" id="topbar-title">运营数据</div>
+    <div class="topbar-right">
+      <span id="topbarTime"></span>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- ===== 运营数据 ===== -->
+    <div class="tab-panel active" id="tab-dashboard">
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-label">今日新增用户</div>
+          <div class="stat-value" id="statNewUsers">—</div>
+          <div class="stat-delta" id="deltaNew"></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">今日活跃用户</div>
+          <div class="stat-value" id="statActive">—</div>
+          <div class="stat-delta" id="deltaActive"></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">今日消息数</div>
+          <div class="stat-value" id="statOnline">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">角色总数</div>
+          <div class="stat-value" id="statChars">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">订阅总数</div>
+          <div class="stat-value" id="statSubscribed">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">聊天室总数</div>
+          <div class="stat-value" id="statRooms">—</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">
+          历史每日数据
+          <button class="btn btn-primary btn-sm" style="margin-left:auto" onclick="renderDashboard()">刷新统计</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>日期</th><th>新增用户</th><th>活跃用户</th><th>在线</th><th>消息数</th><th>角色数</th></tr></thead>
+            <tbody id="statsTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 角色管理 ===== -->
+    <div class="tab-panel" id="tab-chars">
+      <div class="card">
+        <div class="card-title">
+          角色列表
+          <button class="btn btn-primary btn-sm" style="margin-left:auto" onclick="openAddChar()">＋ 新增角色</button>
+        </div>
+        <div class="char-grid" id="charGrid"></div>
+      </div>
+    </div>
+
+    <!-- ===== 视频管理 ===== -->
+    <div class="tab-panel" id="tab-videos">
+      <div class="card">
+        <div class="card-title">视频配置</div>
+        <div class="form-row" style="margin-bottom:16px;">
+          <div class="form-col" style="max-width:240px;">
+            <label>选择角色</label>
+            <select id="videoCharSel" onchange="onVideoCharChange()">
+              <option value="">— 选择角色 —</option>
+            </select>
+          </div>
+          <div style="display:flex;align-items:flex-end;">
+            <button class="btn btn-primary btn-sm" onclick="openAddVideo()">＋ 添加视频</button>
+          </div>
+        </div>
+        <div class="video-admin-list" id="videoAdminList">
+          <div style="color:var(--sub);padding:20px">请先选择角色</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== GIF 管理 ===== -->
+    <div class="tab-panel" id="tab-gif">
+      <div class="card">
+        <div class="card-title">
+          GIF 图片管理
+          <button class="btn btn-primary btn-sm" style="margin-left:auto" onclick="openAdminModal('gifModal')">＋ 添加 GIF</button>
+        </div>
+        <div class="gif-admin-grid" id="gifAdminGrid"></div>
+      </div>
+    </div>
+
+    <!-- ===== 聊天记录 ===== -->
+    <div class="tab-panel" id="tab-chat">
+      <div class="card">
+        <div class="card-title">聊天记录</div>
+        <div class="form-row" style="margin-bottom:16px;">
+          <div class="form-col" style="max-width:200px;">
+            <label>筛选房间</label>
+            <select id="logRoomSel" onchange="filterChatLogs()">
+              <option value="">全部房间</option>
+            </select>
+          </div>
+          <div class="form-col" style="max-width:240px;">
+            <label>关键词搜索</label>
+            <input id="logKeyword" placeholder="搜索用户名/内容" oninput="filterChatLogs()">
+          </div>
+        </div>
+        <div class="chat-log-list" id="chatLogList"></div>
+      </div>
+    </div>
+
+    <!-- ===== 用户信息 ===== -->
+    <div class="tab-panel" id="tab-users">
+      <div class="card">
+        <div class="card-title">
+          用户列表
+          <div style="margin-left:auto;">
+            <input class="form-col input" id="userKeyword" placeholder="搜索用户名/IP" oninput="renderUsers()" style="background:rgba(255,255,255,0.06);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:6px 12px;font-size:12px;outline:none;width:200px;">
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>UID</th><th>用户名</th><th>IP</th><th>注册时间</th><th>最后活跃</th><th>关注数</th><th>禁言状态</th><th>操作</th></tr></thead>
+            <tbody id="userTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end .content -->
+</div><!-- end .main -->
+
+<!-- ===== 角色编辑弹窗 ===== -->
+<div class="modal-mask" id="charModal">
+  <div class="modal-box">
+    <div class="modal-box-header">
+      <h3 id="charModalTitle">新增角色</h3>
+      <button class="modal-close-btn" onclick="closeAdminModal('charModal')">✕</button>
+    </div>
+    <div class="form-row">
+      <div class="form-col">
+        <label>角色名称 *</label>
+        <input id="charName" placeholder="角色名">
+      </div>
+      <div class="form-col">
+        <label>角色 ID *</label>
+        <input id="charUserId" placeholder="如：8888888">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-col">
+        <label>VIP 等级</label>
+        <input id="charVip" value="V1">
+      </div>
+      <div class="form-col">
+        <label>粉丝数</label>
+        <input id="charFans" value="0">
+      </div>
+      <div class="form-col">
+        <label>关注数</label>
+        <input id="charFollows" value="0">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-col">
+        <label>头像 URL</label>
+        <input id="charAvatarUrl" placeholder="图片地址">
+      </div>
+      <div class="form-col">
+        <label>卡片背景图 URL</label>
+        <input id="charImageUrl" placeholder="背景图地址">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-col" style="flex:1">
+        <label>角色简介 *</label>
+        <textarea id="charDialog" rows="3" placeholder="角色介绍或对话内容"></textarea>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px;">
+      <button class="btn btn-ghost" onclick="closeAdminModal('charModal')">取消</button>
+      <button class="btn btn-primary" onclick="saveChar()">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 视频编辑弹窗 ===== -->
+<div class="modal-mask" id="videoModal">
+  <div class="modal-box">
+    <div class="modal-box-header">
+      <h3 id="videoModalTitle">新增视频</h3>
+      <button class="modal-close-btn" onclick="closeAdminModal('videoModal')">✕</button>
+    </div>
+    <div class="form-row">
+      <div class="form-col" style="flex:1">
+        <label>视频标题 *</label>
+        <input id="videoTitle" placeholder="视频标题">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-col">
+        <label>时长</label>
+        <input id="videoDuration" placeholder="如：05:30">
+      </div>
+      <div class="form-col">
+        <label>播放量</label>
+        <input id="videoViews" value="0">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-col" style="flex:1">
+        <label>m3u8 播放链接 *</label>
+        <input id="videoUrl" placeholder="https://example.com/video.m3u8">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-col" style="flex:1">
+        <label>封面图 URL（可选）</label>
+        <input id="videoThumb" placeholder="封面图地址">
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px;">
+      <button class="btn btn-ghost" onclick="closeAdminModal('videoModal')">取消</button>
+      <button class="btn btn-primary" onclick="saveVideo()">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== GIF 添加弹窗 ===== -->
+<div class="modal-mask" id="gifModal">
+  <div class="modal-box" style="max-width:480px;">
+    <div class="modal-box-header">
+      <h3>添加 GIF</h3>
+      <button class="modal-close-btn" onclick="closeAdminModal('gifModal')">✕</button>
+    </div>
+    <div class="form-row">
+      <div class="form-col" style="flex:1">
+        <label>GIF 图片 URL *</label>
+        <input id="gifUrl" placeholder="https://example.com/image.gif" oninput="previewGif()">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-col" style="flex:1">
+        <label>标签说明</label>
+        <input id="gifLabel" placeholder="如：动态图 01">
+      </div>
+    </div>
+    <div id="gifPreviewWrap" style="margin-top:8px;display:none;">
+      <img id="gifPreviewImg" src="" alt="" style="max-width:100%;max-height:200px;border-radius:8px;object-fit:contain;">
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px;">
+      <button class="btn btn-ghost" onclick="closeAdminModal('gifModal')">取消</button>
+      <button class="btn btn-primary" onclick="addGif()">添加</button>
+    </div>
+  </div>
+</div>
+
+<!-- toast -->
+<div class="admin-toast" id="adminToast"></div>
+
+<script src="js/data.js"></script>
+<script src="js/admin.js"></script>
+<!-- ===== 禁言管理弹窗 ===== -->
+<div class="modal-mask" id="muteModal">
+  <div class="modal-box" style="max-width:400px;">
+    <div class="modal-box-header">
+      <h3>禁言管理</h3>
+      <button class="modal-close-btn" onclick="closeMuteModal()">✕</button>
+    </div>
+    <div style="padding:4px 0 8px;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px;">
+        <span style="color:var(--sub);font-size:13px;">用户：</span>
+        <span id="muteUserName" style="font-weight:600;color:var(--text);font-size:14px;"></span>
+        <span id="muteCurrentStatus" class="tag tag-green">未禁言</span>
+      </div>
+      <div style="font-size:12px;color:var(--sub);margin-bottom:10px;font-weight:500;">选择禁言时长</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px;">
+        <button class="btn mute-opt" data-ms="3600000"   onclick="selectMuteDuration(this,3600000)">1 小时</button>
+        <button class="btn mute-opt" data-ms="10800000"  onclick="selectMuteDuration(this,10800000)">3 小时</button>
+        <button class="btn mute-opt" data-ms="86400000"  onclick="selectMuteDuration(this,86400000)">1 天</button>
+        <button class="btn mute-opt" data-ms="259200000" onclick="selectMuteDuration(this,259200000)">3 天</button>
+        <button class="btn mute-opt" data-ms="null"      onclick="selectMuteDuration(this,'null')"
+          style="background:rgba(248,113,113,0.1);color:#f87171;border-color:rgba(248,113,113,0.3);">永久禁言</button>
+        <button class="btn mute-opt" data-ms="0"         onclick="selectMuteDuration(this,0)"
+          style="background:rgba(74,222,128,0.1);color:#4ade80;border-color:rgba(74,222,128,0.3);">立即解除</button>
+      </div>
+      <div style="display:flex;gap:10px;">
+        <button class="btn btn-ghost" style="flex:1;" onclick="closeMuteModal()">取消</button>
+        <button class="btn btn-primary" style="flex:1;" onclick="submitMute()">确认</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
